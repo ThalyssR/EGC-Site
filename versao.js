@@ -1,8 +1,7 @@
-// Edite apenas os valores abaixo. Use o link do EXE público em GitHub Releases.
 window.EGC_RELEASE = {
-  version: "0.1.14",
-  available: false,
-  downloadUrl: "",
-  size: "",
-  sha256: ""
+    "version":  "0.1.15",
+    "available":  true,
+    "downloadUrl":  "https://drive.google.com/file/d/1r0nGHQRlP6QzGwa4bfOzDL8tOu8_UAyD/view?usp=drive_link",
+    "size":  "21,8 MB",
+    "sha256":  "1178ec9814155ef8cc3285c74016751d8eca0f4457e97fad65d06de1637a42ba"
 };
