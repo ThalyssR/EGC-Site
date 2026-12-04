@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="EGC Launcher — a central de Minecraft Java da comunidade ElGatoCarioca.">
+<meta name="theme-color" content="#121b15">
+<title>EGC Launcher — Sua próxima aventura</title>
+<link rel="icon" href="assets/cat.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="versao.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<header class="header">
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="EGC Launcher, início"><img src="assets/cat.svg" alt="" width="43" height="43"><span><b>EGC Launcher<span class="dot">.</span></b><small>ELGATOCARIOCA</small></span></a>
+    <nav aria-label="Navegação principal"><a href="#recursos">Recursos</a><a href="#instalacao">Instalação</a><a href="https://github.com/ThalyssR/EGC-Launcher" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+    <a class="nav-discord" href="https://discord.gg/JVU9FdFrXY" target="_blank" rel="noopener noreferrer">Discord <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="inicio">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="signal"></span> ELGATOCARIOCA / MINECRAFT JAVA</p>
+        <h1 id="hero-title">Sua próxima<br> aventura<span>.</span></h1>
+        <p class="lead">Um só launcher. Muitos mundos. Descubra os modpacks da comunidade, instale suas instâncias e prepare-se para jogar do seu jeito.</p>
+        <div class="download-area">
+          <a id="download" class="download disabled" aria-disabled="true" role="link" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg><span>Baixar para Windows</span><span class="arrow" aria-hidden="true">↗</span></a>
+          <p id="release-status" class="release-status" aria-live="polite">Download público ainda não liberado.</p>
+        </div>
+        <div class="meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l8-1v7H3zm10-1 8-1v8h-8zM3 13h8v7l-8-1zm10 0h8v8l-8-1z" fill="currentColor" stroke="none"/></svg>Windows</span><i></i><span id="version">v0.1.14</span><i></i><span id="file-size">Minecraft Java</span></div>
+        <details id="integrity" hidden><summary>Verificar integridade do arquivo (SHA-256)</summary><p id="hash"></p><button id="copy-hash" type="button">Copiar SHA-256</button></details>
+      </div>
+      <aside class="hero-card" aria-label="Informações do projeto">
+        <span class="card-kicker">O SEU PORTAL PARA</span><strong>Novos mundos<span>.</span></strong>
+        <div class="hero-card-bottom"><img src="assets/cat.svg" alt="" width="34" height="34"><span>EGC Launcher<small>Feito para a comunidade</small></span><span class="tiny-arrow" aria-hidden="true">↗</span></div>
+      </aside>
+    </div>
+    <div class="hero-foot wrap"><span>01 / A AVENTURA COMEÇA AQUI</span><a href="#recursos">EXPLORE <span aria-hidden="true">↓</span></a></div>
+  </section>
+  <section id="recursos" class="wrap features">
+    <div class="section-top"><div><p class="eyebrow">UMA CENTRAL. VÁRIAS POSSIBILIDADES.</p><h2>Menos complicação.<br>Mais Minecraft<span>.</span></h2></div><p>Organize suas aventuras em um só lugar, com a identidade da comunidade ElGatoCarioca.</p></div>
+    <div class="feature-grid">
+      <article><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 8v8l9 5 9-5V8M12 13v8"/></svg></div><h3>Seus modpacks</h3><p>Encontre as instâncias publicadas pela comunidade, com versões e configurações organizadas.</p></article>
+      <article><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5L3 9m0-5v5h5M4 13a8 8 0 0 0 14 5l3-3m0 5v-5h-5"/></svg></div><h3>Novidades em um lugar</h3><p>Acompanhe as notas de atualização e os avisos do projeto diretamente no launcher.</p></article>
+      <article><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M17 15a4 4 0 0 1 4 4v2M16 3a4 4 0 0 1 0 8"/><circle cx="9.5" cy="7" r="4"/></svg></div><h3>Feito para jogar juntos</h3><p>Conheça a comunidade, descubra novidades e combine suas próximas aventuras pelo Discord.</p></article>
+    </div>
+  </section>
+  <section id="instalacao" class="wrap install"><div class="install-card"><div><p class="eyebrow">PRONTO PARA COMEÇAR?</p><h2>Seu próximo mundo<br>em três passos<span>.</span></h2><p>O EGC é um launcher independente para Minecraft Java. Para jogar, você precisará de uma conta Microsoft com licença válida do jogo.</p></div><ol><li><span>01</span><div><b>Baixe o launcher</b><p>Use o botão acima quando a versão pública estiver disponível.</p></div></li><li><span>02</span><div><b>Abra o aplicativo</b><p>Inicie o EGC e configure sua conta e preferências.</p></div></li><li><span>03</span><div><b>Escolha sua aventura</b><p>Selecione uma instância, instale e jogue quando estiver pronta.</p></div></li></ol></div></section>
+</main>
+<footer class="wrap footer"><div class="brand"><img src="assets/cat.svg" alt="" width="34" height="34"><span><b>EGC Launcher<span class="dot">.</span></b><small>Projeto independente · ElGatoCarioca</small></span></div><p>Não é um produto oficial do Minecraft. Não é aprovado nem associado à Mojang ou à Microsoft.</p><a href="https://github.com/ThalyssR/EGC-Launcher" target="_blank" rel="noopener noreferrer">Código-fonte ↗</a></footer>
+</body></html>

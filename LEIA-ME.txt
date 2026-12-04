@@ -1,0 +1,28 @@
+EGC LAUNCHER — SITE DE DOWNLOAD
+
+1. Abra index.html para ver o site no computador.
+2. Crie um repositório público EGC-Site no GitHub e envie index.html, style.css,
+   site.js, versao.js e a pasta assets (com os dois arquivos dentro).
+3. Settings > Pages > Deploy from a branch > main > / (root) > Save.
+4. Após a publicação, o endereço esperado é https://thalyssr.github.io/EGC-Site/
+
+PARA ESCOLHER A VERSÃO PUBLICADA
+- Faça upload do executável PÚBLICO já testado numa GitHub Release.
+- Copie o endereço do arquivo na seção Assets (não o endereço da página).
+- No repositório EGC-Site, abra versao.js e clique no lápis (Edit).
+- Atualize version e downloadUrl. size e sha256 são opcionais.
+- Troque available de false para true somente quando a versão estiver liberada.
+- Clique Commit changes. GitHub Pages atualizará o site após o deploy.
+- Para suspender downloads, use available: false novamente.
+
+O site não usa o Azure, não precisa de token do GitHub e não contém chaves.
+A versão 0.1.14 foi usada como referência inicial, não como release confirmada.
+O botão está desativado até que você configure o link público real.
+Não envie o compilador, código DEV ou arquivos privados como download público.
+A aprovação Microsoft e o teste do executável no Windows ainda devem ser confirmados.
+
+ARTE
+Wallpaper forest.jpg e ícone cat.svg reaproveitados do pacote EGC 0.1.14.
+A origem/licença independente do wallpaper não foi confirmada: antes de publicar,
+confirme que você tem direito de usá-lo ou substitua assets/forest.jpg por arte própria.
+O site é independente e não afiliado à Mojang ou Microsoft.
