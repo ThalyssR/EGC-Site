@@ -1,7 +1,7 @@
 window.EGC_RELEASE = {
-    "version":  "0.1.19",
+    "version":  "0.1.21",
     "available":  true,
-    "downloadUrl":  "https://github.com/ThalyssR/EGC-Site/releases/download/DEV3/EGC.Launcher.exe",
+    "downloadUrl":  "https://github.com/ThalyssR/EGC-Site/releases/download/v0.1.21/EGC.Launcher.exe",
     "size":  "21,8 MB",
-    "sha256":  "a8b204e9ea6590b7b85eaaf1beb05f9b12e041e06ca08166ef645c82e5560ab8"
+    "sha256":  "36189f260a651363ab5fddcdcb410f09484515b55746e008821d2ecf6eb0ee87"
 };
