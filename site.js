@@ -7,34 +7,6 @@
   const button = document.getElementById('download');
   const status = document.getElementById('release-status');
 
-  const logo = document.querySelector('.header .brand img');
-
-  let clicks = 0;
-  let timer;
-
-  if (logo) {
-    logo.addEventListener('click', event => {
-      clicks++;
-
-      clearTimeout(timer);
-
-      timer = setTimeout(() => {
-        clicks = 0;
-      }, 2000);
-
-      if (clicks === 10) {
-        event.preventDefault();
-        clicks = 0;
-        clearTimeout(timer);
-
-        window.location.assign(
-          'https://github.com/ThalyssR/EGC-Launcher-DEV/releases/latest/download/EGC-Launcher-DEV.zip'
-        );
-      }
-    });
-  }
-
-  // Buscar a versao oficial automaticamente
   try {
     const response = await fetch(
       'https://api.github.com/repos/ThalyssR/EGC-Site/releases?per_page=100',
@@ -123,6 +95,7 @@
     ) {
       url = candidate;
     }
+
   } catch (_) {}
 
   if (config.available === true && url && version) {
