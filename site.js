@@ -46,8 +46,7 @@
     button.removeAttribute('aria-disabled');
     button.removeAttribute('tabindex');
 
-    status.textContent = 'Versão pública ' + version
-      + ' · Download pelo ' + host;
+    status.textContent = 'Versão pública ' + version;
 
     if (typeof config.sha256 === 'string' &&
         /^[a-f0-9]{64}$/i.test(config.sha256)) {
