@@ -1,5 +1,5 @@
 window.EGC_RELEASE = {
-    "version":  "0.1.15",
+    "version":  "0.1.16",
     "available":  true,
     "downloadUrl":  "https://github.com/ThalyssR/EGC-Site/releases/download/DEV2/EGC.Launcher.exe",
     "size":  "21,8 MB",
