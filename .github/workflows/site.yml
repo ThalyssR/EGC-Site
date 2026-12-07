@@ -1,0 +1,59 @@
+name: Atualizar site EGC
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [egc-public-release]
+  schedule:
+    - cron: '17,47 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: egc-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/configure-pages@v5
+        with:
+          token: ${{ github.token }}
+
+      - name: Preparar arquivos publicos
+        run: |
+          mkdir -p _site
+          cp index.html style.css site.js dev-access.js versao.js _site/
+          cp -r assets legal _site/
+
+      - name: Sincronizar release Oficial
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/sincronizar_release.py _site/versao.js
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar site
+        id: deployment
+        uses: actions/deploy-pages@v4
