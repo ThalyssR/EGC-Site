@@ -7,60 +7,62 @@
   const button = document.getElementById('download');
   const status = document.getElementById('release-status');
 
-  try {
-    const response = await fetch(
-      'https://api.github.com/repos/ThalyssR/EGC-Site/releases?per_page=100',
-      {
-        cache: 'no-store',
-        signal: AbortSignal.timeout(5000)
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error('API indisponivel');
-    }
-
-    const releases = await response.json();
-
-    const oficiais = releases.filter(release =>
-      !release.draft &&
-      !release.prerelease &&
-      /^v\d+\.\d+\.\d+$/.test(release.tag_name) &&
-      release.assets.some(asset =>
-        asset.name === 'EGC.Launcher.exe' &&
-        asset.state === 'uploaded'
-      )
-    );
-
-    oficiais.sort((a, b) => {
-      const x = a.tag_name.slice(1).split('.').map(Number);
-      const y = b.tag_name.slice(1).split('.').map(Number);
-
-      return y[0] - x[0] ||
-             y[1] - x[1] ||
-             y[2] - x[2];
-    });
-
-    if (oficiais.length > 0) {
-      const release = oficiais[0];
-
-      const exe = release.assets.find(asset =>
-        asset.name === 'EGC.Launcher.exe' &&
-        asset.state === 'uploaded'
+  if (config.pinned !== true) {
+    try {
+      const response = await fetch(
+        'https://api.github.com/repos/ThalyssR/EGC-Site/releases?per_page=100',
+        {
+          cache: 'no-store',
+          signal: AbortSignal.timeout(5000)
+        }
       );
 
-      config = {
-        version: release.tag_name.slice(1),
-        available: true,
-        downloadUrl: exe.browser_download_url,
-        size: (exe.size / 1048576)
-          .toFixed(1).replace('.', ',') + ' MB',
-        sha256: (exe.digest || '').replace(/^sha256:/, '')
-      };
-    }
+      if (!response.ok) {
+        throw new Error('API indisponivel');
+      }
 
-  } catch (_) {
-    // Usa o versao.js como reserva
+      const releases = await response.json();
+
+      const oficiais = releases.filter(release =>
+        !release.draft &&
+        !release.prerelease &&
+        /^v\d+\.\d+\.\d+$/.test(release.tag_name) &&
+        release.assets.some(asset =>
+          asset.name === 'EGC.Launcher.exe' &&
+          asset.state === 'uploaded'
+        )
+      );
+
+      oficiais.sort((a, b) => {
+        const x = a.tag_name.slice(1).split('.').map(Number);
+        const y = b.tag_name.slice(1).split('.').map(Number);
+
+        return y[0] - x[0] ||
+               y[1] - x[1] ||
+               y[2] - x[2];
+      });
+
+      if (oficiais.length > 0) {
+        const release = oficiais[0];
+
+        const exe = release.assets.find(asset =>
+          asset.name === 'EGC.Launcher.exe' &&
+          asset.state === 'uploaded'
+        );
+
+        config = {
+          version: release.tag_name.slice(1),
+          available: true,
+          downloadUrl: exe.browser_download_url,
+          size: (exe.size / 1048576)
+            .toFixed(1).replace('.', ',') + ' MB',
+          sha256: (exe.digest || '').replace(/^sha256:/, '')
+        };
+      }
+
+    } catch (_) {
+      // Usa o versao.js como reserva
+    }
   }
 
   const version = typeof config.version === 'string'
@@ -81,7 +83,8 @@
     const candidate = new URL(config.downloadUrl);
 
     const github = candidate.hostname === 'github.com'
-      && /^\/ThalyssR\/EGC-Site\/releases\/download\/[^/]+\/EGC\.Launcher\.exe$/i.test(candidate.pathname);
+      && (/^\/ThalyssR\/EGC-Site\/releases\/download\/[^/]+\/EGC\.Launcher\.exe$/i.test(candidate.pathname)
+        || /^\/ThalyssR\/EGC-Launcher\/releases\/download\/[^/]+\/EGC\.Launcher\.\d+\.\d+\.\d+\.exe$/i.test(candidate.pathname));
 
     const drive = candidate.hostname === 'drive.google.com'
       && /^\/file\/d\/[a-zA-Z0-9_-]+\/view\/?$/.test(candidate.pathname);
