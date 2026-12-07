@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const DEV_ORIGIN = 'https://egc-dev-access-hfhvasgcfcedgng8.chilecentral-01.azurewebsites.net/dev';
+  const DEV_ORIGIN = 'https://egc-dev-access-hfhvasgcfcedgng8.chilecentral-01.azurewebsites.net';
 
   const logo = document.querySelector('.header .brand img');
 
